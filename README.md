@@ -1,16 +1,103 @@
-# React + Vite
+You’re right. I tightened it and removed repetition. This version stays linear and avoids restating the same idea.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## React Products App - Routing and Data Flow
 
-## React Compiler
+This project introduces how a React app moves from a single view to multiple pages, and how the URL is used to select data.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## What We Built
+
+Three routes:
+
+* `/home`
+* `/products`
+* `/products/:id`
+
+A small product dataset is used instead of an API.
+
+
+
+## The Problem
+
+With a single page:
+
+* all UI lives in one place
+* there is no clear way to represent “one specific item”
+
+We solve this by introducing routes and URL parameters.
+
+
+
+## How It Works
+
+### Routing
+
+Routes map URLs to components:
+
+* `/products` → `ProductsPage`
+* `/products/:id` → `ProductDetailsPage`
+
+
+
+### Data
+
+```js
+data/products.js
+```
+
+Acts as the data source for the app.
+
+
+
+### Service Layer
+
+```js
+services/productService.js
+```
+
+Functions:
+
+* `getAllProducts()`
+* `getProductById(id)`
+
+This keeps data access separate from components.
+
+
+
+### Products Page
+
+Flow:
+
+```js
+ProductsPage → ProductsGallery → ProductCard
+```
+
+* load all products
+* render a list
+
+
+
+### Product Details Page
+
+* read `id` from URL using `useParams()`
+* retrieve one product
+* render full details
+
+
+
+## Structure
+
+```txt
+src/
+  pages/
+  components/
+    products/
+    shared/
+  data/
+  services/
+```
+
+
