@@ -1,7 +1,3 @@
-You’re right. I tightened it and removed repetition. This version stays linear and avoids restating the same idea.
-
-
-
 ## React Products App - Routing and Data Flow
 
 This project introduces how a React app moves from a single view to multiple pages, and how the URL is used to select data.
